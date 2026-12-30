@@ -1,0 +1,29 @@
+{
+  "source_rows": 10000,
+  "missing_cells": 0,
+  "duplicate_rows": 0,
+  "customers": 10000,
+  "churned": 2037,
+  "churn_rate": 0.2037,
+  "train_n": 6000,
+  "validation_n": 2000,
+  "test_n": 2000,
+  "selected_model": "Gradient Boosting",
+  "threshold": 0.2899999999999999,
+  "selected_test_metrics": {
+    "Model": "Gradient Boosting",
+    "Threshold": 0.2899999999999999,
+    "Accuracy": 0.846,
+    "Precision": 0.6132723112128147,
+    "Recall": 0.6584766584766585,
+    "F1": 0.6350710900473934,
+    "ROC-AUC": 0.8669177652228499,
+    "Brier": 0.09987722006163985,
+    "TN": 1424,
+    "FP": 169,
+    "FN": 139,
+    "TP": 268
+  },
+  "shap_status": "computed",
+  "majority_accuracy": 0.7965
+}

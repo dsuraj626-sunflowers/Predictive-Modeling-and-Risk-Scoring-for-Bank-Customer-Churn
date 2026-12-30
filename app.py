@@ -4,7 +4,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from features import engineer
-ROOT=Path(__file__).resolve().parent; O=ROOT/'outputs'
+ROOT=Path(__file__).resolve().parent; O=ROOT
 st.set_page_config(page_title='Bank Churn Intelligence',page_icon='🏦',layout='wide')
 st.title('Bank Churn Intelligence')
 st.caption('Unified Mentor | Predictive Modeling and Risk Scoring | Educational prototype')
@@ -36,4 +36,4 @@ with drivers:
         st.subheader('SHAP: mean absolute attribution');shap=pd.read_csv(O/'shap_importance.csv');st.plotly_chart(px.bar(shap.sort_values('MeanAbsSHAP'),x='MeanAbsSHAP',y='Feature',orientation='h'),use_container_width=True)
     st.subheader('Partial dependence');pdplot=pd.read_csv(O/'partial_dependence.csv');f=st.selectbox('Feature to vary',pdplot.Feature.unique());st.plotly_chart(px.line(pdplot[pdplot.Feature==f],x='Value',y='MeanProbability',markers=True,range_y=[0,1]),use_container_width=True);st.caption('Engineered features recomputed after each raw-feature change. Correlation and unrealistic scenarios may distort interpretation.')
 with compare:
-    st.subheader('Test metrics at validation-selected thresholds');st.dataframe(metrics,hide_index=True,use_container_width=True);st.image(str(ROOT/'figures'/'roc.png'));st.subheader('Group diagnostics: review before production');st.dataframe(pd.read_csv(O/'group_diagnostics.csv'),hide_index=True,use_container_width=True);st.caption('Single-year sample. Group differences are descriptive, not a fairness certification.')
+    st.subheader('Test metrics at validation-selected thresholds');st.dataframe(metrics,hide_index=True,use_container_width=True);st.image(str(ROOT/'roc.png'));st.subheader('Group diagnostics: review before production');st.dataframe(pd.read_csv(O/'group_diagnostics.csv'),hide_index=True,use_container_width=True);st.caption('Single-year sample. Group differences are descriptive, not a fairness certification.')
